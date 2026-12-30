@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilan de Kinésithérapie Cardiovasculaire — KineoBDK</title>
+  <style>
+    /* Palette & design — Bilan Cardiovasculaire (thème rouge clair) */
+    body {
+      margin: 0;
+      padding: 1rem;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.10), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(185, 28, 28, 0.09), transparent 42%),
+        #fdf2f2;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #bdk-cardio {
+      --bg-page: #fff5f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #feecec;
+      --border: #f3c6c6;
+      --text-main: #2b1416;
+      --muted: #6e4548;
+
+      --accent: #b91c1c;
+      --accent-dark: #881337;
+      --accent-soft: #fde4e4;
+
+      --ok-bg: #e9f6ef;
+      --ok-text: #166534;
+      --warn-bg: #fff6e5;
+      --warn-text: #9a5b00;
+      --danger-bg: #ffe2e2;
+      --danger-border: #dc2626;
+      --danger-text: #991b1b;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 3px 14px rgba(153, 27, 27, 0.07);
+
+      max-width: 1060px;
+      margin: 1.5rem auto;
+      background: var(--bg-page);
+      color: var(--text-main);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid #f6cfcf;
+      box-shadow: 0 12px 32px rgba(136, 19, 55, 0.08);
+    }
+
+    /* En-tête cardiologie avec ligne ECG discrète */
+    #bdk-cardio .bdk-header {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.35rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(125deg, #991b1b 0%, #be123c 100%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    #bdk-cardio .bdk-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='80' viewBox='0 0 420 80'%3E%3Cpath d='M0 45 H110 L125 45 L138 18 L152 68 L166 30 L178 45 H280 L295 45 L308 22 L320 62 L334 34 L346 45 H420' fill='none' stroke='rgba(255,255,255,0.22)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: bottom center;
+      pointer-events: none;
+    }
+
+    #bdk-cardio .bdk-header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    #bdk-cardio .bdk-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    #bdk-cardio .bdk-header p {
+      margin: 0.3rem 0 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+    }
+
+    #bdk-cardio .header-actions,
+    #bdk-cardio .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    #bdk-cardio .footer-actions {
+      justify-content: flex-end;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    #bdk-cardio .btn {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 8px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    #bdk-cardio .btn:hover {
+      background: #fff1f2;
+      transform: translateY(-1px);
+    }
+
+    #bdk-cardio .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    #bdk-cardio .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    #bdk-cardio .btn-outline {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    #bdk-cardio .btn-outline:hover {
+      background: var(--accent-soft);
+    }
+
+    #bdk-cardio .bdk-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    #bdk-cardio .bdk-card h3 {
+      margin: 0 0 0.9rem;
+      font-size: 1.05rem;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #bdk-cardio .bdk-card h3::before {
+      content: "";
+      width: 4px;
+      height: 1.05em;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    #bdk-cardio .bdk-card.red-flags {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+    }
+
+    #bdk-cardio .bdk-card.red-flags h3 {
+      color: var(--danger-text);
+    }
+
+    #bdk-cardio .bdk-card.red-flags h3::before {
+      background: var(--danger-text);
+    }
+
+    #bdk-cardio .bdk-card.has-box {
+      background: var(--accent-soft);
+      border-color: #f0b6b6;
+    }
+
+    #bdk-cardio .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    #bdk-cardio .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    #bdk-cardio .inline-pair {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    #bdk-cardio .inline-pair > * {
+      flex: 1;
+    }
+
+    #bdk-cardio label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    #bdk-cardio input[type="number"],
+    #bdk-cardio input[type="text"],
+    #bdk-cardio select,
+    #bdk-cardio textarea {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.94rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #bdk-cardio input:focus,
+    #bdk-cardio select:focus,
+    #bdk-cardio textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+    }
+
+    #bdk-cardio input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    #bdk-cardio .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.55rem;
+    }
+
+    #bdk-cardio .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      background: var(--bg-subtle);
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #f7d6d6;
+      cursor: pointer;
+    }
+
+    #bdk-cardio .checkbox-group input[type="checkbox"] {
+      accent-color: var(--accent);
+    }
+
+    #bdk-cardio .result-badge {
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-left: 4px solid var(--accent);
+    }
+
+    #bdk-cardio .result-badge.is-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-left-color: var(--ok-text);
+    }
+
+    #bdk-cardio .result-badge.is-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-left-color: var(--warn-text);
+    }
+
+    #bdk-cardio .result-badge.is-alert {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-left-color: var(--danger-text);
+    }
+
+    .mt-sm {
+      margin-top: 0.75rem;
+    }
+
+    .mb-md {
+      margin-bottom: 1rem;
+    }
+
+    .muted-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      #bdk-cardio {
+        margin: 0;
+        background: #ffffff;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      #bdk-cardio .header-actions,
+      #bdk-cardio .footer-actions,
+      #bdk-cardio .btn {
+        display: none !important;
+      }
+      #bdk-cardio .bdk-header {
+        color: #991b1b;
+        background: #fff5f5;
+        border: 1.5px solid #dc2626;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      #bdk-cardio .bdk-header h2,
+      #bdk-cardio .bdk-header p {
+        color: #2b1416;
+      }
+      #bdk-cardio .bdk-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      #bdk-cardio input,
+      #bdk-cardio select,
+      #bdk-cardio textarea {
+        border: 1px solid #d1d5db;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section id="bdk-cardio" class="bdk-section">
+    <div class="bdk-header">
+      <div>
+        <h2>🫀 Bilan de Kinésithérapie Cardiovasculaire</h2>
+        <p>Évaluation hémodynamique, vasculaire, tolérance à l'effort et réadaptation cardiaque</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" onclick="imprimerPDF()">🖨️ Imprimer / PDF</button>
+        <button type="button" class="btn" onclick="sauvegarderHTML()">💾 Sauvegarder</button>
+        <button type="button" class="btn btn-secondary" onclick="showHome()">Retour à l'accueil</button>
+      </div>
+    </div>
+
+    <div class="bdk-card">
+      <h3>📋 Contexte Clinique &amp; Thérapeutique</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cardio-motif">Indication / Contexte principal</label>
+          <select id="cardio-motif">
+            <option value="">-- Sélectionner --</option>
+            <option value="post-idm">Post-IDM / Syndrome coronarien aigu</option>
+            <option value="chirurgie">Post-chirurgie cardiaque (PAC, valve)</option>
+            <option value="ic">Insuffisance cardiaque chronique</option>
+            <option value="aomi">Artériopathie oblitérante des membres inférieurs (AOMI)</option>
+            <option value="tvp-ep">Post-TVP / Embolie pulmonaire</option>
+            <option value="prevention">Prévention secondaire / Reconditionnement</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cardio-delai">Délai / Phase de réadaptation</label>
+          <select id="cardio-delai">
+            <option value="">-- Sélectionner --</option>
+            <option value="phase1">Phase I (hospitalière / soins aigus)</option>
+            <option value="phase2">Phase II (ambulatoire / centre)</option>
+            <option value="phase3">Phase III (entretien / autonomie)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cardio-traitements">Traitements à impact hémodynamique</label>
+          <input type="text" id="cardio-traitements" placeholder="Ex : bêtabloquants, IEC, diurétiques, anticoagulants">
+        </div>
+        <div class="form-group">
+          <label for="cardio-age">Âge (années) / Sexe pour estimation TM6</label>
+          <div class="inline-pair">
+            <input type="number" id="cardio-age" placeholder="Âge" min="18" max="110" oninput="evaluerTM6()">
+            <select id="cardio-sexe" onchange="evaluerTM6()">
+              <option value="">Sexe</option>
+              <option value="F">Femme</option>
+              <option value="H">Homme</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="checkbox-group mt-sm">
+        <label><input type="checkbox" value="hta"> HTA</label>
+        <label><input type="checkbox" value="diabete"> Diabète</label>
+        <label><input type="checkbox" value="dyslipidemie"> Dyslipidémie</label>
+        <label><input type="checkbox" value="tabac"> Tabagisme actif / sevrage</label>
+      </div>
+    </div>
+
+    <div class="bdk-card red-flags">
+      <h3>🚨 Drapeaux Rouges &amp; Contre-indications à l'Effort</h3>
+      <p>
+        Écartez impérativement et orientez en urgence devant : douleur thoracique constrictive aiguë
+        (irradiant dans le bras gauche, la mâchoire ou le dos), dyspnée de repos d'apparition brutale,
+        syncope ou lipothymie à l'effort, poussée hypertensive sévère (&ge; 180/110 mmHg), hypotension
+        symptomatique, tachycardie de repos &gt; 120 bpm, trouble du rythme aigu ou signes de TVP/embolie
+        pulmonaire.
+      </p>
+      <div class="checkbox-group mt-sm">
+        <label><input type="checkbox" id="cardio-rf-douleur"> Douleur angineuse active</label>
+        <label><input type="checkbox" id="cardio-rf-tvp"> Suspicion TVP / EP (mollet chaud, asymétrie)</label>
+        <label><input type="checkbox" id="cardio-rf-decompensation"> Décompensation cardiaque aiguë</label>
+        <label><input type="checkbox" id="cardio-rf-rythme"> Arythmie non contrôlée</label>
+      </div>
+    </div>
+
+    <div class="bdk-card">
+      <h3>💓 Constantes Hémodynamiques (Repos &amp; Orthostatisme)</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cardio-fc">Fréquence Cardiaque repos (bpm)</label>
+          <input type="number" id="cardio-fc" placeholder="Ex : 72" min="30" max="220" oninput="verifierConstantesCardio()">
+        </div>
+        <div class="form-group">
+          <label for="cardio-pas">TA Systolique repos (mmHg)</label>
+          <input type="number" id="cardio-pas" placeholder="Ex : 120" min="60" max="260" oninput="verifierConstantesCardio()">
+        </div>
+        <div class="form-group">
+          <label for="cardio-pad">TA Diastolique repos (mmHg)</label>
+          <input type="number" id="cardio-pad" placeholder="Ex : 80" min="30" max="150" oninput="verifierConstantesCardio()">
+        </div>
+        <div class="form-group">
+          <label for="cardio-spo2">Saturation en Oxygène repos (SpO2 %)</label>
+          <input type="number" id="cardio-spo2" placeholder="Ex : 98" min="50" max="100" oninput="verifierConstantesCardio(); evaluerTM6();">
+        </div>
+        <div class="form-group">
+          <label for="cardio-fr">Fréquence Respiratoire (cycles/min)</label>
+          <input type="number" id="cardio-fr" placeholder="Ex : 16" min="6" max="50">
+        </div>
+        <div class="form-group">
+          <label for="cardio-ta-debout">TA debout à 3 min (PAS/PAD)</label>
+          <input type="text" id="cardio-ta-debout" placeholder="Ex : 114/76 (hypotension orthostatique)">
+        </div>
+      </div>
+      <div id="cardio-constantes-alerte" class="result-badge">
+        Statut hémodynamique : En attente de saisie
+      </div>
+    </div>
+
+    <div class="bdk-card">
+      <h3>🫁 Dyspnée, Angor &amp; Perception de l'Effort</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cardio-nyha">Classification NYHA (Insuffisance cardiaque)</label>
+          <select id="cardio-nyha">
+            <option value="">-- Sélectionner --</option>
+            <option value="I">Classe I - Aucune limitation de l'activité physique</option>
+            <option value="II">Classe II - Limitation légère (effort habituel)</option>
+            <option value="III">Classe III - Limitation marquée (effort moindre)</option>
+            <option value="IV">Classe IV - Symptômes au repos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cardio-ccs">Classification CCS (Angor d'effort)</label>
+          <select id="cardio-ccs">
+            <option value="">-- Sélectionner --</option>
+            <option value="0">Classe 0 - Absence d'angor</option>
+            <option value="I">Classe I - Effort intense ou prolongé</option>
+            <option value="II">Classe II - Limitation légère (marche rapide, montée)</option>
+            <option value="III">Classe III - Limitation marquée (100-200 m à plat)</option>
+            <option value="IV">Classe IV - Incapacité au moindre effort / repos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cardio-borg">Échelle de Borg modifiée (0 à 10)</label>
+          <input type="range" id="cardio-borg" min="0" max="10" value="0" oninput="document.getElementById('cardio-borg-val').textContent = this.value">
+          <span>Score : <strong id="cardio-borg-val">0</strong> / 10</span>
+        </div>
+        <div class="form-group">
+          <label for="cardio-zone-cible">Zone cible de travail (Borg / FC)</label>
+          <input type="text" id="cardio-zone-cible" placeholder="Ex : Borg 3-5/10 ou FC repos + 20-30 bpm">
+        </div>
+      </div>
+    </div>
+
+    <div class="bdk-card">
+      <h3>🩺 Signes Cliniques, Congestion &amp; Bilan Vasculaire</h3>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="oedemes"> Œdèmes des membres inférieurs (signe du godet)</label>
+        <label><input type="checkbox" value="claudication"> Claudication intermittente (artériopathie)</label>
+        <label><input type="checkbox" value="cyanose"> Cyanose des extrémités / marbrures</label>
+        <label><input type="checkbox" value="orthopnee"> Orthopnée (nb d'oreillers à préciser)</label>
+        <label><input type="checkbox" value="dpn"> Dyspnée paroxystique nocturne</label>
+        <label><input type="checkbox" value="turgescence"> Turgescence jugulaire / reflux hépato-jugulaire</label>
+      </div>
+      <div class="form-grid mt-sm">
+        <div class="form-group">
+          <label for="cardio-poids">Poids actuel (kg) &amp; variation récente</label>
+          <input type="text" id="cardio-poids" placeholder="Ex : 68,5 kg (+1,5 kg en 48 h)">
+        </div>
+        <div class="form-group">
+          <label for="cardio-ips">IPS / Index de pression systolique</label>
+          <input type="text" id="cardio-ips" placeholder="Ex : D 0,95 / G 0,82 (normal 0,90-1,30)">
+        </div>
+        <div class="form-group">
+          <label for="cardio-pouls">Pouls périphériques (pédieux / tibial post.)</label>
+          <select id="cardio-pouls">
+            <option value="">-- Sélectionner --</option>
+            <option value="percus-bilat">Perçus et symétriques bilatéralement</option>
+            <option value="diminues">Diminués / asymétriques</option>
+            <option value="abolis">Abolis d'un côté ou des deux</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cardio-claudication-m">Distance d'apparition de la claudication (m)</label>
+          <input type="number" id="cardio-claudication-m" placeholder="Ex : 180" min="0" max="5000">
+        </div>
+      </div>
+    </div>
+
+    <div class="bdk-card">
+      <h3>🚶 Test de Marche de 6 Minutes (TM6)</h3>
+      <p class="muted-note">
+        Mesurez la distance maximale parcourue en 6 minutes sur couloir plat (30 m idéalement) avec
+        surveillance avant/après de la FC, TA, SpO2 et Borg.
+      </p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cardio-tm6-distance">Distance parcourue (en mètres)</label>
+          <input type="number" id="cardio-tm6-distance" placeholder="Ex : 450" min="0" max="1000" oninput="evaluerTM6()">
+        </div>
+        <div class="form-group">
+          <label for="cardio-tm6-pauses">Nombre de pauses / arrêts</label>
+          <input type="number" id="cardio-tm6-pauses" value="0" min="0" max="20">
+        </div>
+        <div class="form-group">
+          <label for="cardio-tm6-spo2-fin">SpO2 nadir / fin de test (%)</label>
+          <input type="number" id="cardio-tm6-spo2-fin" placeholder="Ex : 94" min="50" max="100" oninput="evaluerTM6()">
+        </div>
+        <div class="form-group">
+          <label for="cardio-tm6-borg-fin">Borg fin de test (0 à 10)</label>
+          <input type="number" id="cardio-tm6-borg-fin" placeholder="Ex : 4" min="0" max="10">
+        </div>
+        <div class="form-group">
+          <label for="cardio-tm6-fc-fin">FC fin de test (bpm)</label>
+          <input type="number" id="cardio-tm6-fc-fin" placeholder="Ex : 112" min="30" max="220">
+        </div>
+        <div class="form-group">
+          <label for="cardio-tm6-motif-arret">Motif d'arrêt / limitation</label>
+          <select id="cardio-tm6-motif-arret">
+            <option value="complet">Test terminé sans arrêt</option>
+            <option value="dyspnee">Dyspnée</option>
+            <option value="fatigue-mi">Fatigue / douleur membres inférieurs</option>
+            <option value="angor">Douleur thoracique (arrêt immédiat)</option>
+            <option value="desat">Désaturation significative</option>
+          </select>
+        </div>
+      </div>
+      <div id="cardio-tm6-result" class="result-badge">Résultat : ---</div>
+    </div>
+
+    <div class="bdk-card">
+      <h3>💪 Condition Physique, Force Périphérique &amp; Autonomie</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cardio-sts">Sit-to-Stand 30 s ou 1 min (répétitions)</label>
+          <input type="number" id="cardio-sts" placeholder="Ex : 14" min="0" max="80">
+        </div>
+        <div class="form-group">
+          <label for="cardio-force">Testing musculaire / MRC global (/60)</label>
+          <input type="number" id="cardio-force" placeholder="Ex : 54" min="0" max="60">
+        </div>
+        <div class="form-group">
+          <label for="cardio-qdv">Qualité de vie / Questionnaire</label>
+          <input type="text" id="cardio-qdv" placeholder="Ex : MacNew, EQ-5D, KCCQ">
+        </div>
+      </div>
+    </div>
+
+    <div class="bdk-card has-box">
+      <h3>❤️ Diagnostic Kinésithérapique, Objectifs &amp; Bonnes Pratiques</h3>
+      <div class="form-grid mb-md">
+        <div class="form-group">
+          <label for="cardio-objectifs">Objectifs prioritaires (court / moyen terme)</label>
+          <textarea id="cardio-objectifs" rows="2" placeholder="Ex : gagner +50 m au TM6, sécuriser la montée d'escaliers"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="cardio-modalites">Prescription / Modalités envisagées</label>
+          <textarea id="cardio-modalites" rows="2" placeholder="Ex : vélo/marche 3x/semaine 20-30 min, renforcement léger"></textarea>
+        </div>
+      </div>
+      <p>
+        En réadaptation cardiovasculaire, privilégier un réentraînement aérobie progressif (continu ou
+        fractionné) associé à un renforcement musculaire adapté, sous surveillance des constantes (FC, TA,
+        SpO2, poids) et de la perception d'effort (Borg entre 3 et 5/10). Arrêter immédiatement la séance
+        en cas de douleur thoracique, dyspnée sévère, chute tensionnelle, désaturation &ge; 4 points ou malaise.
+      </p>
+    </div>
+
+  </section>
+
+  <script>
+    function showHome() {
+      const el = document.getElementById("bdk-cardio");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function imprimerPDF() {
+      window.print();
+    }
+
+    function sauvegarderHTML() {
+      // Figer les valeurs saisies dans le DOM avant l'export
+      document.querySelectorAll("#bdk-cardio input, #bdk-cardio textarea, #bdk-cardio select").forEach((el) => {
+        if (el.tagName === "TEXTAREA") {
+          el.textContent = el.value;
+        } else if (el.tagName === "SELECT") {
+          Array.from(el.options).forEach((opt) => {
+            if (opt.selected) opt.setAttribute("selected", "selected");
+            else opt.removeAttribute("selected");
+          });
+        } else if (el.type === "checkbox" || el.type === "radio") {
+          if (el.checked) el.setAttribute("checked", "checked");
+          else el.removeAttribute("checked");
+        } else {
+          el.setAttribute("value", el.value);
+        }
+      });
+
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const date = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `bilan-cardio-${date}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function setBadgeState(badge, state) {
+      badge.classList.remove("is-ok", "is-warn", "is-alert");
+      if (state) badge.classList.add(state);
+    }
+
+    function verifierConstantesCardio() {
+      const fc = Number(document.getElementById("cardio-fc")?.value);
+      const pas = Number(document.getElementById("cardio-pas")?.value);
+      const pad = Number(document.getElementById("cardio-pad")?.value);
+      const spo2 = Number(document.getElementById("cardio-spo2")?.value);
+      const badge = document.getElementById("cardio-constantes-alerte");
+      if (!badge) return;
+
+      const alertes = [];
+      const vigilances = [];
+
+      if (fc && fc > 120) alertes.push("Tachycardie > 120 bpm");
+      else if (fc && fc > 100) vigilances.push("FC élevée (> 100 bpm)");
+      if (fc && fc < 45) alertes.push("Bradycardie < 45 bpm");
+
+      if ((pas && pas >= 180) || (pad && pad >= 110)) alertes.push("Poussée hypertensive sévère");
+      else if ((pas && pas >= 140) || (pad && pad >= 90)) vigilances.push("TA élevée");
+      if (pas && pas < 90) alertes.push("Hypotension systolique < 90 mmHg");
+
+      if (spo2 && spo2 < 90) alertes.push("Hypoxémie < 90 %");
+      else if (spo2 && spo2 < 94) vigilances.push("SpO2 limite (< 94 %)");
+
+      if (alertes.length > 0) {
+        badge.textContent = "🚨 Alerte (avis médical requis) : " + alertes.join(" · ");
+        setBadgeState(badge, "is-alert");
+      } else if (vigilances.length > 0) {
+        badge.textContent = "⚠️ Vigilance : " + vigilances.join(" · ");
+        setBadgeState(badge, "is-warn");
+      } else if (fc || pas || pad || spo2) {
+        badge.textContent = "✅ Constantes dans les repères usuels de repos (à croiser avec le contexte)";
+        setBadgeState(badge, "is-ok");
+      } else {
+        badge.textContent = "Statut hémodynamique : En attente de saisie";
+        setBadgeState(badge, "");
+      }
+    }
+
+    function evaluerTM6() {
+      const dist = Number(document.getElementById("cardio-tm6-distance")?.value);
+      const spo2Fin = Number(document.getElementById("cardio-tm6-spo2-fin")?.value);
+      const spo2Repos = Number(document.getElementById("cardio-spo2")?.value);
+      const age = Number(document.getElementById("cardio-age")?.value);
+      const sexe = document.getElementById("cardio-sexe")?.value;
+      const badge = document.getElementById("cardio-tm6-result");
+      if (!badge) return;
+
+      if (!dist) {
+        badge.textContent = "Résultat : ---";
+        setBadgeState(badge, "");
+        return;
+      }
+
+      const details = [`${dist} m`];
+      let state = "is-ok";
+
+      if (age && (sexe === "H" || sexe === "F")) {
+        const theo = sexe === "H" ? Math.max(300, 867 - 5.7 * age) : Math.max(280, 765 - 4.9 * age);
+        const pct = Math.round((dist / theo) * 100);
+        details.push(`~${pct} % d'une estimation indicative (${Math.round(theo)} m)`);
+      }
+
+      if (spo2Repos && spo2Fin && (spo2Repos - spo2Fin >= 4)) {
+        details.push(`désaturation notable (-${spo2Repos - spo2Fin} pts)`);
+        state = "is-alert";
+      }
+
+      if (dist < 300) {
+        details.push("tolérance fonctionnelle réduite (< 300 m)");
+        if (state !== "is-alert") state = "is-warn";
+      }
+
+      badge.textContent = "💓 Résultat TM6 : " + details.join(" · ");
+      setBadgeState(badge, state);
+    }
+  </script>
+</body>
+</html>
