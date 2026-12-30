@@ -269,6 +269,7 @@
         .card.pedia .card-icon { background-color: #fef9c3; color: #a16207; }
         .card.neuro .card-icon { background-color: #f3e8ff; color: #7e22ce; }
         .card.pelvi .card-icon { background-color: #ffe4e6; color: #be123c; }
+        .card.cardio .card-icon { background-color: #fee2e2; color: #b91c1c; }
         .card.cheville .card-icon { background-color: #fef3c7; color: #b45309; }
 
         .card h3 {
@@ -775,7 +776,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>Choisissez votre Spécialité BDK</h2>
-                <p>Cinq modules clés et quatorze formulaires cliniques reliés pour simplifier vos diagnostics au quotidien.</p>
+                <p>Six modules clés et quinze formulaires cliniques reliés pour simplifier vos diagnostics au quotidien.</p>
             </div>
             
             <div class="cards-grid">
@@ -792,6 +793,14 @@
                     <div class="card-icon"><i class="fa-solid fa-lungs"></i></div>
                     <h3>Kiné Respiratoire</h3>
                     <p>Paramètres de ventilation, évaluation de l'encombrement bronchique et protocoles de réhabilitation respiratoire.</p>
+                    <span class="card-link">Accéder au bilan <i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+
+                <!-- Cardiovasculaire -->
+                <div class="card cardio" onclick="openBdkFile('bdk_cardio.html', 'Cardiovasculaire')">
+                    <div class="card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3>Cardiovasculaire</h3>
+                    <p>Constantes hémodynamiques, drapeaux rouges, classifications NYHA et CCS, test de marche de 6 minutes et réadaptation cardiaque.</p>
                     <span class="card-link">Accéder au bilan <i class="fa-solid fa-chevron-right"></i></span>
                 </div>
 
@@ -842,6 +851,7 @@
                     <a class="bdk-file-link" href="bdk_cheville.html" target="_blank" rel="noopener">Cheville <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     <a class="bdk-file-link" href="bdk_orteils.html" target="_blank" rel="noopener">Orteils <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     <a class="bdk-file-link" href="bdk_pneumo.html" target="_blank" rel="noopener">Pneumo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <a class="bdk-file-link" href="bdk_cardio.html" target="_blank" rel="noopener">Cardiovasculaire <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     <a class="bdk-file-link" href="bdk_pediatrie.html" target="_blank" rel="noopener">Pédiatrie <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     <a class="bdk-file-link" href="bdk_neuro.html" target="_blank" rel="noopener">Neurologie <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     <a class="bdk-file-link" href="bdk_perineologie.html" target="_blank" rel="noopener">Périnéologie <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -954,15 +964,7 @@
             </div>
         </div>
     </section>
- <!-- Cardiovasculaire -->
-      <section id="bdk-cardio" class="bdk-display-section">
-                <div class="card cardio" onclick="openBdkFile('bdk_cardio.html', 'Cardiovasculaire')">
-                    <div class="card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
-                    <h3>Cardiovasculaire</h3>
-                    <p>Constantes hémodynamiques, drapeaux rouges, classifications NYHA et CCS, test de marche de 6 minutes et réadaptation cardiaque.</p>
-                    <span class="card-link">Accéder au bilan <i class="fa-solid fa-chevron-right"></i></span>
-                </div>
-           </section>
+
     <!-- MODULE: PÉDIATRIE -->
     <section id="bdk-pedia" class="bdk-display-section">
         <div class="container">
