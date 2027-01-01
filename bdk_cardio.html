@@ -363,6 +363,41 @@
     </div>
 
     <div class="bdk-card">
+        <div class="bdk-card">
+      <h3>👤 Identification</h3>
+      <div class="form-group">
+          <label for="cardio-kine">Kinésithérapeute</label>
+          <input type="text" id="cardio-kine">
+        </div>
+        <div class="form-group">
+          <label for="cardio-etablissement">Établissement</label>
+          <input type="text" id="cardio-etablissement">
+        </div>
+        <div class="form-group">
+          <label for="cardio-service">Service</label>
+          <input type="text" id="cardio-service">
+        </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cardio-nom">Nom du patient</label>
+          <input type="text" id="cardio-nom">
+        </div>
+        <div class="form-group">
+          <label for="cardio-prenom">Prénom du patient</label>
+          <input type="text" id="cardio-prenom">
+        </div>
+        <div class="form-group">
+          <label for="cardio-age">Âge (années) / Sexe</label>
+          <div class="inline-pair">
+            <input type="number" id="cardio-age" placeholder="Âge" min="18" max="110" oninput="evaluerTM6()">
+            <select id="cardio-sexe" onchange="evaluerTM6()">
+              <option value="">Sexe</option>
+              <option value="F">Femme</option>
+              <option value="H">Homme</option>
+            </select>
+          </div>
+        </div>
+      </div>
       <h3>📋 Contexte Clinique &amp; Thérapeutique</h3>
       <div class="form-grid">
         <div class="form-group">
